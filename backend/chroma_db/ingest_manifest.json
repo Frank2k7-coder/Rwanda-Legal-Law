@@ -1,0 +1,34 @@
+{
+  "land\\law_27_2021_land_law.pdf": {
+    "hash": "2fbc1c3299a04126b8d8bc88e881d8dd",
+    "chunks": 334,
+    "category": "land",
+    "instrument_type": "law",
+    "law_number": "LAW\nN°\n27/2021",
+    "status": "active"
+  },
+  "land\\law_43_2013_land_law.pdf": {
+    "hash": "061ff957230135b3073580837cbf3a0e",
+    "chunks": 295,
+    "category": "land",
+    "instrument_type": "organic_law",
+    "law_number": "Organic Law no 04/2005",
+    "status": "repealed"
+  },
+  "ministerial_orders\\ministerial_order_land_registration_2022.pdf": {
+    "hash": "ac4358fa012c4b6ac607e5b3ff20e601",
+    "chunks": 206,
+    "category": "land",
+    "instrument_type": "law",
+    "law_number": "Law no 27/2021",
+    "status": "active"
+  },
+  "succession\\Matrimonial-and-succession_law_2016.pdf": {
+    "hash": "29389f6ec8ed4a40e13e79658e2adbde",
+    "chunks": 353,
+    "category": "succession",
+    "instrument_type": "law",
+    "law_number": "LAW\nNº27/2016",
+    "status": "active"
+  }
+}
