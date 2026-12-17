@@ -1,0 +1,62 @@
+// PDF generation utility
+const generatePDF = async (messages: Message[], title: string = 'Legal Analysis Chat Summary') => {
+  const html2pdf = (await import('html2pdf.js')).default;
+  
+  const element = document.createElement('div');
+  element.innerHTML = `
+    <div style="font-family: 'Arial', sans-serif; max-width: 8.5in; margin: 0; padding: 20px;">
+      <div style="border-bottom: 3px solid #1a2a4a; padding-bottom: 15px; margin-bottom: 25px;">
+        <h1 style="margin: 0 0 5px 0; color: #1a2a4a; font-size: 28px;">Rwanda Legal Intelligence</h1>
+        <p style="margin: 0; color: #d4a574; font-size: 14px; font-weight: bold;">${escapeHtml(title)}</p>
+      </div>
+
+      <div style="background: #f5f3f0; padding: 12px; border-radius: 6px; margin-bottom: 20px; font-size: 11px;">
+        <p style="margin: 0 0 5px 0;"><strong>Generated:</strong> ${new Date().toLocaleString()}</p>
+        <p style="margin: 0;"><strong>Source:</strong> Rwanda Legal Intelligence AI Assistant</p>
+      </div>
+
+      <div style="background: #fff3cd; border-left: 4px solid #d4a574; padding: 12px; margin-bottom: 25px; font-size: 11px; color: #1a2a4a;">
+        <p style="margin: 0; font-weight: bold;">⚠️ Important Disclaimer</p>
+        <p style="margin: 5px 0 0 0;">This document is an AI-generated summary of legal analysis. Always verify critical legal information with official sources and consult qualified legal professionals before making legal decisions.</p>
+      </div>
+
+      ${messages
+        .map((msg) => `
+          <div style="margin-bottom: 20px; page-break-inside: avoid;">
+            <div style="background: ${
+              msg.role === 'user' ? '#e8f0f8' : '#f0ebe5'
+            }; border-left: 4px solid ${
+              msg.role === 'user' ? '#1a2a4a' : '#d4a574'
+            }; padding: 12px; border-radius: 4px;">
+              <p style="margin: 0 0 8px 0; font-weight: bold; color: #1a2a4a; font-size: 12px;">
+                ${msg.role === 'user' ? 'User Question' : 'Legal Assistant Response'}
+              </p>
+              <p style="margin: 0; line-height: 1.6; color: #333; font-size: 11px; white-space: pre-wrap;">${escapeHtml(msg.content)}</p>
+            </div>
+          </div>
+        `)
+        .join('')}
+
+      <div style="border-top: 1px solid #e8e6e2; padding-top: 15px; margin-top: 30px; font-size: 10px; color: #7a8a9a;">
+        <p style="margin: 0;">© ${new Date().getFullYear()} Rwanda Legal Intelligence. This document is for informational purposes only.</p>
+        <p style="margin: 5px 0 0 0;">Data sourced from the Official Gazette of Rwanda.</p>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(element);
+  
+  const options = {
+    margin: [0.5, 0.5, 0.5, 0.5],
+    filename: `Rwanda_Legal_Intelligence_${Date.now()}.pdf`,
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: { scale: 2, useCORS: true, logging: false },
+    jsPDF: { orientation: 'portrait', unit: 'in', format: 'letter' },
+  };
+
+  try {
+    await html2pdf().set(options).from(element).save();
+  } finally {
+    document.body.removeChild(element);
+  }
+};

@@ -1,0 +1,428 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-paper: var(--panel-paper);
+  --color-paper-raised: var(--panel-paper-raised);
+  --color-paper-sunken: var(--panel-paper-sunken);
+  --color-paper-hover: var(--panel-paper-hover);
+  --color-paper-disabled: var(--panel-paper-disabled);
+  --color-ink: var(--panel-ink);
+  --color-ink-body: var(--panel-ink-body);
+  --color-muted: var(--panel-muted);
+  --color-line: var(--panel-line);
+  --color-line-hover: var(--panel-line-hover);
+  --color-brand: var(--panel-brand);
+  --color-brand-hover: var(--panel-brand-hover);
+  --color-brand-tint: var(--panel-brand-tint);
+  --color-brand-text: var(--panel-brand-text);
+  --color-success: var(--panel-success);
+  --color-success-tint: var(--panel-success-tint);
+  --color-success-text: var(--panel-success-text);
+  --color-warn: var(--panel-warn);
+  --color-warn-tint: var(--panel-warn-tint);
+  --color-warn-text: var(--panel-warn-text);
+  --color-danger: var(--panel-danger);
+  --color-danger-tint: var(--panel-danger-tint);
+  --color-danger-border: var(--panel-danger-border);
+  --color-focus-ring: var(--panel-focus-ring);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #f6faf8;
+  --foreground: #123047;
+  --card: #ffffff;
+  --card-foreground: #123047;
+  --popover: #ffffff;
+  --popover-foreground: #123047;
+  --primary: #00843d;
+  --primary-foreground: #ffffff;
+  --secondary: #e8f7fc;
+  --secondary-foreground: #123047;
+  --muted: #f0f3f2;
+  --muted-foreground: #6c7d87;
+  --accent: #e8f6ee;
+  --accent-foreground: #006b32;
+  --destructive: #b42318;
+  --border: #dde9e4;
+  --input: #dde9e4;
+  --ring: #00a1de;
+  --chart-1: #00843d;
+  --chart-2: #00a1de;
+  --chart-3: #fad201;
+  --chart-4: #123047;
+  --chart-5: #6c7d87;
+  --radius: 0.625rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #123047;
+  --sidebar-primary: #00843d;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e8f6ee;
+  --sidebar-accent-foreground: #006b32;
+  --sidebar-border: #dde9e4;
+  --sidebar-ring: #00a1de;
+}
+
+[data-theme="light"] {
+  --panel-paper: #f7f9f7;
+  --panel-paper-raised: #ffffff;
+  --panel-paper-sunken: #f0f4f1;
+  --panel-paper-hover: #f3f7f4;
+  --panel-paper-disabled: #e6ece8;
+  --panel-ink: #18352b;
+  --panel-ink-body: #354d43;
+  --panel-muted: #65766d;
+  --panel-line: #dce6df;
+  --panel-line-hover: #b9ccc0;
+  --panel-brand: #087747;
+  --panel-brand-hover: #06653c;
+  --panel-brand-tint: #e7f4ec;
+  --panel-brand-text: #08643d;
+  --panel-success: #238653;
+  --panel-success-tint: #e9f5ed;
+  --panel-success-text: #17633d;
+  --panel-warn: #c88722;
+  --panel-warn-tint: #fff5e2;
+  --panel-warn-text: #80520d;
+  --panel-danger: #bd3c36;
+  --panel-danger-tint: #fff0ee;
+  --panel-danger-border: #efc7c2;
+  --panel-focus-ring: #1687c7;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --panel-paper: #111b18;
+  --panel-paper-raised: #17241f;
+  --panel-paper-sunken: #0d1512;
+  --panel-paper-hover: #1d2c26;
+  --panel-paper-disabled: #293831;
+  --panel-ink: #edf5f0;
+  --panel-ink-body: #d3e0d8;
+  --panel-muted: #a0b2a8;
+  --panel-line: #2b3b33;
+  --panel-line-hover: #40564a;
+  --panel-brand: #49b77b;
+  --panel-brand-hover: #5bc88b;
+  --panel-brand-tint: #1d3829;
+  --panel-brand-text: #82d4a3;
+  --panel-success: #4bb77b;
+  --panel-success-tint: #193729;
+  --panel-success-text: #8bd5a8;
+  --panel-warn: #e0aa50;
+  --panel-warn-tint: #3b2f1b;
+  --panel-warn-text: #f0c674;
+  --panel-danger: #ed7770;
+  --panel-danger-tint: #3c2422;
+  --panel-danger-border: #693833;
+  --panel-focus-ring: #54b8ed;
+  color-scheme: dark;
+}
+
+.dark {
+  --background: #10252f;
+  --foreground: #f6faf8;
+  --card: #173541;
+  --card-foreground: #f6faf8;
+  --popover: #173541;
+  --popover-foreground: #f6faf8;
+  --primary: #42b878;
+  --primary-foreground: #10252f;
+  --secondary: #16495c;
+  --secondary-foreground: #f6faf8;
+  --muted: #25434e;
+  --muted-foreground: #b7c8cc;
+  --accent: #1d523d;
+  --accent-foreground: #c7f0d4;
+  --destructive: #ef6b62;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: #37aee0;
+  --chart-1: #42b878;
+  --chart-2: #37aee0;
+  --chart-3: #fad201;
+  --chart-4: #f6faf8;
+  --chart-5: #b7c8cc;
+  --sidebar: #122d38;
+  --sidebar-foreground: #f6faf8;
+  --sidebar-primary: #42b878;
+  --sidebar-primary-foreground: #10252f;
+  --sidebar-accent: #1d523d;
+  --sidebar-accent-foreground: #c7f0d4;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: #b74f5f;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+  html,
+  body {
+    min-height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground transition-colors;
+    margin: 0;
+  }
+  html {
+    @apply font-sans;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SCOPED DARK ISOMETRIC AUTH LAYOUT (Matches reference image)
+   ───────────────────────────────────────────────────────────── */
+.auth-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0c0d10;
+  padding: clamp(16px, 3vh, 32px);
+}
+
+.signup-shell {
+  width: min(1040px, calc(100vw - 32px));
+  min-height: 590px;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  overflow: hidden;
+  background: #08090b;
+  border: 1px solid #1a1c22;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+}
+
+.visual-panel {
+  min-height: 590px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  border-right: 1px solid #16181f;
+}
+
+.visual-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8, 9, 11, 0.1) 40%, rgba(8, 9, 11, 0.85) 100%);
+}
+
+.form-panel {
+  background: #08090b;
+  display: flex;
+  align-items: center;
+  padding: 44px 34px 38px;
+  overflow-y: auto;
+}
+
+.form-inner {
+  width: 100%;
+}
+
+.heading-block {
+  margin-bottom: 28px;
+}
+
+.auth-title {
+  margin: 0 0 8px;
+  color: #f1f1f3;
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.auth-desc {
+  color: #7b808e;
+  font-size: 12px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.auth-input-group {
+  margin-bottom: 16px;
+}
+
+.auth-label {
+  display: block;
+  margin-bottom: 7px;
+  color: #8c909b;
+  font-size: 11.5px;
+}
+
+.auth-input,
+.auth-select {
+  width: 100%;
+  height: 38px;
+  border: 1px solid #202228;
+  border-radius: 4px;
+  outline: none;
+  padding: 0 12px;
+  color: #eaebee;
+  background: #15171c;
+  font-size: 12px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.auth-input:focus,
+.auth-select:focus {
+  border-color: #5273ed;
+  box-shadow: 0 0 0 2px rgba(82, 115, 237, 0.25);
+}
+
+.auth-primary-btn {
+  width: 100%;
+  height: 38px;
+  border: 0;
+  border-radius: 4px;
+  color: #ffffff;
+  background: #5273ed;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.auth-primary-btn:hover:not(:disabled) {
+  background: #6482f3;
+}
+
+.auth-primary-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.auth-primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-secondary-btn {
+  width: 100%;
+  height: 38px;
+  border: 1px solid #22252e;
+  border-radius: 4px;
+  color: #d2d5de;
+  background: #111318;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.auth-secondary-btn:hover:not(:disabled) {
+  border-color: #313745;
+  background: #171a22;
+  color: #ffffff;
+}
+
+.terms-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 24px;
+  cursor: pointer;
+}
+
+.terms-label input {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  accent-color: #5273ed;
+}
+
+.terms-label span,
+.signin-copy {
+  color: #777a82;
+  font-size: 11.5px;
+}
+
+.signin-copy {
+  margin-top: 36px;
+  border-top: 1px solid #161820;
+  padding-top: 20px;
+  text-align: center;
+}
+
+.signin-link {
+  border: 0;
+  padding: 0;
+  color: #5778ec;
+  background: transparent;
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.signin-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 820px) {
+  .signup-shell {
+    grid-template-columns: 1fr;
+    width: 100%;
+    max-width: 440px;
+  }
+  .visual-panel {
+    min-height: 220px;
+  }
+  .form-panel {
+    padding: 32px 24px;
+  }
+}
